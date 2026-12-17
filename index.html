@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CrewClock — Smart Attendance &amp; Payroll</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Login screen -->
+  <div id="login-view" class="login-view hidden">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-mark">CC</div>
+        <div>
+          <h1>CrewClock</h1>
+          <p>Smart Attendance &amp; Payroll</p>
+        </div>
+      </div>
+      <form id="login-form" novalidate>
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" autocomplete="email" required placeholder="you@company.com" />
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" autocomplete="current-password" required placeholder="••••••••" />
+        <p id="login-error" class="form-error hidden" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="login-btn">Sign in</button>
+      </form>
+      <p class="login-note">Accounts are created by the project owner. There is no public sign-up.</p>
+    </div>
+  </div>
+
+  <!-- Setup notice (placeholders not filled yet) -->
+  <div id="setup-view" class="login-view hidden">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-mark">CC</div>
+        <div><h1>CrewClock</h1><p>Almost ready</p></div>
+      </div>
+      <p>Open <strong>js/config.js</strong> and paste your Supabase project URL and publishable (anon) key, then reload this page.</p>
+      <p class="login-note">Never put the secret service-role key in this file — only the publishable key belongs in the browser.</p>
+    </div>
+  </div>
+
+  <!-- App shell -->
+  <div id="app-view" class="app hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand brand-small">
+          <div class="brand-mark">CC</div>
+          <span>CrewClock</span>
+        </div>
+        <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
+          <button class="tab" data-tab="today" role="tab">Today</button>
+          <button class="tab" data-tab="crew" role="tab">Crew</button>
+          <button class="tab" data-tab="records" role="tab">Records</button>
+          <button class="tab" data-tab="payroll" role="tab">Payroll</button>
+        </nav>
+        <div class="topbar-right">
+          <span id="user-email" class="user-email"></span>
+          <button id="logout-btn" class="btn btn-ghost">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section id="page-today" class="page hidden"></section>
+      <section id="page-crew" class="page hidden"></section>
+      <section id="page-records" class="page hidden"></section>
+      <section id="page-payroll" class="page hidden"></section>
+    </main>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- Modal (confirm / employee form / day detail) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Print sheet (only visible when printing) -->
+  <div id="print-sheet" class="print-sheet"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/pages/crew.js"></script>
+  <script src="js/pages/today.js"></script>
+  <script src="js/pages/records.js"></script>
+  <script src="js/pages/payroll.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
